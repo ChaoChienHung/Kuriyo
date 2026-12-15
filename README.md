@@ -46,6 +46,8 @@ On a Slurm cluster the same pipeline is `MODEL=fmrec RUN_NAME=fmrec-repro STAGE=
 - `core/`: run-directory lifecycle, provenance, and the statistics used to compare runs (`python -m core.compare`).
 - `scripts/`: data download and preparation; `scripts/run.sbatch` runs any stage on Slurm.
 - `Ranking/`, `pipelines/`: reserved. The project currently focuses on Recall.
+- `docs/`: contracts, specs, and implementation notes with known pitfalls; enter through [docs/README.md](docs/README.md).
+- `skills/`: portable task procedures (NUS SoC Slurm).
 
 Experiment design, seed counts, and significance tests are fixed in [實驗設計與統計檢定](#實驗設計與統計檢定) below (Chinese). The rest of this README and the research notes are in Traditional Chinese.
 
@@ -65,6 +67,17 @@ Kuriyo 這個 repository 主要用來存放**推薦模型**及其相關的資料
 - [TODO.md](TODO.md)：未完成的工作（Agent-ready、Owner-led、Ideas）；[REVIEW.md](REVIEW.md)：已完成、等人審查的工作。
 - [INSIGHT.md](INSIGHT.md)：研究筆記總覽；各鏈路（Recall、Ranking、SID）與各模型家族有自己的 `INSIGHT.md`，根檔摘要並連結它們。每個模型家族（例如 `Recall/TIGER/`，家族所有變體共用）與 SID 元件各有一份 `Experiment-log.md`，依日期記錄跑了什麼與結果。
 - [AGENTS.md](AGENTS.md)：協作與修改規則；各元件 README：實際入口與操作方式。
+
+### 文件分工
+
+這是唯一完整的文件職責表；其他地方用一句話連過來。`docs/` 的分類與「哪個任務讀哪份文件」在 [docs/README.md](docs/README.md)。
+
+- [README.md](README.md)：總覽、結果、Layout、實驗設計與統計檢定。
+- [AGENTS.md](AGENTS.md)：agent 指令、邊界與 repo-wide 不可退化契約（不放任務路由）。
+- [docs/](docs/README.md)：`rules/`（資料、pipeline、實驗與變體契約）、`specs/`（模型家族與 run 目錄結構）、`tech/`（各模型家族的實作與陷阱）、`workflows/`（文件同步）、`miscellaneous/`（舊 wiki 工作紀錄、raw 素材）。
+- [skills/](skills/README.md)：可攜任務流程（NUS SoC Slurm）。
+- [HANDOFF.md](HANDOFF.md)、[TODO.md](TODO.md)、[REVIEW.md](REVIEW.md)：接手狀態、待辦與待審。
+- [INSIGHT.md](INSIGHT.md) 與各家族的 `Experiment-log.md`／`INSIGHT.md`：研究紀錄與結論。
 
 ## 資料目錄
 
@@ -150,6 +163,7 @@ python3 scripts/download_amazon_reviews_2023.py --category All_Beauty
 - [`Ranking/`](Ranking/README.md)：候選商品排序模型及資料需求說明
 - [`pipelines/`](pipelines/README.md)：預留跨鏈路與端到端推薦流程
 - [`skills/`](skills/README.md)：repo 內可版本化的操作技能，目前包含 NUS SoC Slurm
+- [`docs/`](docs/README.md)：契約、結構規格與各模型家族的實作與陷阱，從 `docs/README.md` 進入
 
 根目錄的 `requirements.txt` 放共用建模依賴；SID 與 TIGER 各有自己的 `requirements.txt`。資料下載與準備只用 Python 標準函式庫；模型環境建議 Python 3.10 以上。各元件的 README 記錄資料指令與實作狀態；研究筆記從 [INSIGHT.md](INSIGHT.md) 的各層連結開始，待辦事項見 [TODO.md](TODO.md)。
 

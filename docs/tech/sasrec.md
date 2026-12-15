@@ -1,24 +1,6 @@
----
-title: SASRec baseline（資料與評估的檢查基準）
-type: subsystem
-created: 2026-11-19
-updated: 2026-11-19
-sources:
-  - code: Recall/SASRec/README.md
-  - code: Recall/SASRec/baseline/README.md
-  - code: Recall/SASRec/Experiment-log.md
-  - code: Recall/core/evaluation.py
-  - code: Recall/SASRec/baseline/model.py
-  - code: Recall/SASRec/baseline/data.py
-  - code: Recall/SASRec/baseline/train.py
-  - code: Recall/SASRec/baseline/tests/test_model.py
-  - code: Recall/SASRec/baseline/tests/test_train.py
-  - code: utils/amazon_reviews_2014.py
-  - ext: https://arxiv.org/abs/1808.09781
-verified_at: 4f6594d
----
-
 # SASRec baseline（資料與評估的檢查基準）
+
+出處：`Recall/SASRec/README.md`、`Recall/SASRec/baseline/README.md`、`Recall/SASRec/Experiment-log.md`、`Recall/core/evaluation.py`、`Recall/SASRec/baseline/model.py`、`Recall/SASRec/baseline/data.py`、`Recall/SASRec/baseline/train.py`、`Recall/SASRec/baseline/tests/test_model.py`、`Recall/SASRec/baseline/tests/test_train.py`、`utils/amazon_reviews_2014.py`、[https://arxiv.org/abs/1808.09781](https://arxiv.org/abs/1808.09781)
 
 `Recall/SASRec/baseline/` 是 SASRec（Kang & McAuley 2018）的 PyTorch 實作。它在 Kuriyo 的用途是當檢查基準：TIGER 換了健康的新 SID 之後，validation 仍和塌縮的舊 SID 差不多，所以要先確認共用的資料與評估沒有問題。TIGER 論文表 3 的 SASRec Beauty Recall@10 是 0.0605；Kuriyo 的 SASRec 在同一份切分與 `Recall/core/metrics.py` 下若接近這個值，差距就在 TIGER 自己的流程裡。結果記在 `Recall/SASRec/Experiment-log.md`，跨家族對照在 `Recall/INSIGHT.md`。
 
@@ -36,4 +18,4 @@ verified_at: 4f6594d
 
 > ⚠️ `sample_negatives` 是拒絕抽樣：使用者看過全部商品時無法抽負例，函式會直接報錯而不是無窮迴圈。負例用訓練的 `sampler` generator，續訓時跟著 checkpoint 還原；改抽樣順序會讓續訓結果與不中斷訓練不同（`test_train_resume_and_held_out_test` 會檢查）。
 
-相關：[[model-family-layout]]（家族與變體的目錄規則）、[[run-directory]]（run 目錄與共用訓練零件）、[[fmrec]]（另一個讀 ASIN 切分的家族）。
+相關：[model-family-layout](../specs/model-family-layout-spec.md)（家族與變體的目錄規則）、[run-directory](../specs/run-directory-spec.md)（run 目錄與共用訓練零件）、[fmrec](fmrec.md)（另一個讀 ASIN 切分的家族）。

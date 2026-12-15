@@ -1,31 +1,14 @@
----
-title: FMRec baseline（flow matching 序列推薦）
-type: subsystem
-created: 2026-11-18
-updated: 2026-11-19
-sources:
-  - code: Recall/FMRec/README.md
-  - code: Recall/FMRec/baseline/README.md
-  - code: Recall/FMRec/baseline/model.py
-  - code: Recall/FMRec/baseline/data.py
-  - code: Recall/FMRec/baseline/train.py
-  - code: Recall/core/evaluation.py
-  - code: Recall/FMRec/baseline/tests/test_model.py
-  - code: Recall/FMRec/baseline/tests/test_train.py
-  - ext: https://arxiv.org/abs/2505.16298
-  - ext: https://github.com/FengLiu-1/FMRec
-verified_at: 6b9097b
----
-
 # FMRec baseline
 
-`Recall/FMRec/baseline/` 是 FMRec（Liu et al., IJCAI 2025）的 PyTorch 重新實作，目的是在 Kuriyo 的 2014 Beauty leave-one-out 切分上，用和 TIGER 相同的指標函式比較兩者。它不使用 SID，直接學 item ID embedding，讀 `data/amazon_reviews/2014/<split>/raw/Beauty/examples.jsonl`。目錄規則見 [[model-family-layout]]；操作指令、預設值與差異表在 `Recall/FMRec/baseline/README.md`，本頁只記結構與坑。
+出處：`Recall/FMRec/README.md`、`Recall/FMRec/baseline/README.md`、`Recall/FMRec/baseline/model.py`、`Recall/FMRec/baseline/data.py`、`Recall/FMRec/baseline/train.py`、`Recall/core/evaluation.py`、`Recall/FMRec/baseline/tests/test_model.py`、`Recall/FMRec/baseline/tests/test_train.py`、[https://arxiv.org/abs/2505.16298](https://arxiv.org/abs/2505.16298)、[https://github.com/FengLiu-1/FMRec](https://github.com/FengLiu-1/FMRec)
+
+`Recall/FMRec/baseline/` 是 FMRec（Liu et al., IJCAI 2025）的 PyTorch 重新實作，目的是在 Kuriyo 的 2014 Beauty leave-one-out 切分上，用和 TIGER 相同的指標函式比較兩者。它不使用 SID，直接學 item ID embedding，讀 `data/amazon_reviews/2014/<split>/raw/Beauty/examples.jsonl`。目錄規則見 [model-family-layout](../specs/model-family-layout-spec.md)；操作指令、預設值與差異表在 `Recall/FMRec/baseline/README.md`，本頁只記結構與坑。
 
 ## 流程
 
 - `Recall/FMRec/baseline/data.py`：catalog 順序決定商品 index（1..N，0 是 padding）；`collate` 把最近 `max_history` 件左側補零到批次最大長度（`Recall/FMRec/baseline/data.py:9`）。
 - `Recall/FMRec/baseline/model.py`：`FMRec.loss` 抽時間 t、組 z_t、做 x₀ 預測，合併 L_FM + α·L_CE + β·L_MSE（`Recall/FMRec/baseline/model.py:189`）；`FMRec.sample` 以 Euler 30 步從雜訊走到 z₁（`Recall/FMRec/baseline/model.py:204`）；`FMRec.scores` 以內積對全 catalog 排名（`Recall/FMRec/baseline/model.py:167`）。
-- `Recall/FMRec/baseline/train.py`：epoch 制訓練、每 `--eval-every` epochs 做 validation、以 NDCG@10 選 `checkpoints/best.pt`、每 epoch 寫 `checkpoints/latest.pt`，`--eval-test-only` 只跑一次 test；run 目錄、checkpoint 與選最佳都來自 `core/runs.py`（見 [[run-directory]]），catalog 與切分由 `Recall/core/data.py` 讀取。
+- `Recall/FMRec/baseline/train.py`：epoch 制訓練、每 `--eval-every` epochs 做 validation、以 NDCG@10 選 `checkpoints/best.pt`、每 epoch 寫 `checkpoints/latest.pt`，`--eval-test-only` 只跑一次 test；run 目錄、checkpoint 與選最佳都來自 `core/runs.py`（見 [run-directory](../specs/run-directory-spec.md)），catalog 與切分由 `Recall/core/data.py` 讀取。
 
 ## 對照作者程式時的事實
 

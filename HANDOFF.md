@@ -4,6 +4,10 @@
 
 更新日期：2026-11-19。先讀 [AGENTS.md](AGENTS.md)、[README.md](README.md)；未完成的工作見 [TODO.md](TODO.md)，等審查的工作見 [REVIEW.md](REVIEW.md)，研究結論與假設從 [INSIGHT.md](INSIGHT.md) 的各層連結開始。每個 run 的設定與完整數字記在變體的 `Experiment-log.md`（`Recall/<family>/baseline/`、`Representations/SID/`），本檔只留交接所需的摘要。
 
+## 文件結構（2026-12-15，未提交）
+
+`docs/` 已從 LLM wiki 改為依用途分類：入口 [docs/README.md](docs/README.md)（依任務查找、功能導覽）；`architecture/` → `specs/*-spec.md`、`rules/*-contracts.md` → `rules/*-rules.md`、`subsystems/` → `tech/`、`log.md` 與 `raw/` → `miscellaneous/`。刪除 `docs/index.md`、`docs/AGENTS.md`、`docs/CLAUDE.md`、`.claude/commands/docs-*.md`、`.claude/scripts/docs-lint.py`；`AGENTS.md` 改為固定入口（路由表移到 `docs/README.md`）。
+
 ## 背景與目標
 
 Kuriyo 是推薦模型研究 repo，預計包含 Recall、Ranking、其他推薦鏈路與端到端模型，也容納同一家族的實驗變體。近期目標是建立 Amazon Reviews 2014 Beauty 上的 TIGER baseline，逐項核對論文設定、盡可能重現數值；目前只是可執行的 PyTorch/Hugging Face 實作，不能稱為已完成論文重現。

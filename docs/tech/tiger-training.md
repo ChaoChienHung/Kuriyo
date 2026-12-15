@@ -1,20 +1,6 @@
----
-title: TIGER baseline 訓練與 Adafactor 步長
-type: subsystem
-created: 2026-11-19
-updated: 2026-11-19
-sources:
-  - code: Recall/TIGER/baseline/train.py
-  - code: Recall/TIGER/baseline/sequence.py
-  - code: Recall/TIGER/INSIGHT.md
-  - code: scripts/run.sbatch
-  - code: tests/test_run_sbatch.py
-  - code: core/runs.py
-  - ext: https://raw.githubusercontent.com/google-research/t5x/main/t5x/adafactor.py
-verified_at: 6b9097b
----
-
 # TIGER baseline 訓練與 Adafactor 步長
+
+出處：`Recall/TIGER/baseline/train.py`、`Recall/TIGER/baseline/sequence.py`、`Recall/TIGER/INSIGHT.md`、`scripts/run.sbatch`、`tests/test_run_sbatch.py`、`core/runs.py`、[https://raw.githubusercontent.com/google-research/t5x/main/t5x/adafactor.py](https://raw.githubusercontent.com/google-research/t5x/main/t5x/adafactor.py)
 
 `Recall/TIGER/baseline/train.py` 是 TIGER 的正式入口。它用 Hugging Face T5，設定依論文：4+4 層、6 heads、d_kv 64、d_ff 1024、dropout 0.1（`Recall/TIGER/baseline/train.py:60`；`--dropout` 可改，續訓必須相同），並加上 2,000 個 hashed user token。每個商品編成 3 個 SID token 加 1 個碰撞 token，各層使用不同的 token offset（`Recall/TIGER/baseline/sequence.py:35`）。學習率前 10k steps 固定 0.01，之後按 inverse square root 衰減。評估用 unconstrained beam search（beam 10）；產生不存在的 SID 時算 miss。
 
@@ -24,4 +10,4 @@ verified_at: 6b9097b
 
 > ⚠️ 續訓時 Adafactor 的縮放設定必須和原 run 相同。舊 run 的 `config.json` 沒有 `adafactor_scale_parameter` 欄位，視為 False（`Recall/TIGER/baseline/train.py:37`）；預設改成 True 之後，續訓這些舊 run 必須明確加 `ADAFACTOR_SCALE_PARAMETER=0`，否則會被拒絕；要換設定就用新的 `RUN_NAME`。`STAGE=test`（`--eval-test-only`）不檢查這個設定。
 
-相關：[[model-family-layout]]（TIGER baseline 的目錄與 run 位置）、[[run-directory]]（run 版面與舊 run 的搬移）、[[sid-rqvae-training]]（SID 的產生）、[[sasrec]]（同切分的檢查基準）。
+相關：[model-family-layout](../specs/model-family-layout-spec.md)（TIGER baseline 的目錄與 run 位置）、[run-directory](../specs/run-directory-spec.md)（run 版面與舊 run 的搬移）、[sid-rqvae-training](sid-rqvae-training.md)（SID 的產生）、[sasrec](sasrec.md)（同切分的檢查基準）。

@@ -1,27 +1,6 @@
----
-title: Run 目錄與共用訓練零件
-type: architecture
-created: 2026-11-19
-updated: 2026-11-19
-sources:
-  - code: Recall/core/popularity.py
-  - code: core/runs.py
-  - code: core/run_logging.py
-  - code: core/experiment.py
-  - code: core/README.md
-  - code: Recall/core/data.py
-  - code: Recall/core/evaluation.py
-  - code: Recall/SASRec/baseline/train.py
-  - code: Recall/FMRec/baseline/train.py
-  - code: Recall/TIGER/baseline/train.py
-  - code: scripts/run.sbatch
-  - code: tests/test_runs.py
-  - code: core/compare.py
-  - code: core/stats.py
-verified_at: 4f6594d
----
-
 # Run 目錄與共用訓練零件
+
+出處：`Recall/core/popularity.py`、`core/runs.py`、`core/run_logging.py`、`core/experiment.py`、`core/README.md`、`Recall/core/data.py`、`Recall/core/evaluation.py`、`Recall/SASRec/baseline/train.py`、`Recall/FMRec/baseline/train.py`、`Recall/TIGER/baseline/train.py`、`scripts/run.sbatch`、`tests/test_runs.py`、`core/compare.py`、`core/stats.py`
 
 SASRec、FMRec 與 TIGER baseline 各自只寫模型與訓練迴圈；run 目錄、設定紀錄、續訓與 test 的檢查、checkpoint、選最佳與 early stopping 都來自 `core/runs.py`。SASRec 與 FMRec 另外共用 `Recall/core/data.py` 的 `AsinSplit`（`Recall/core/data.py:66`）與 `Recall/core/evaluation.py` 的全商品排名（`Recall/core/evaluation.py:11`）。版面與 `settings.json` 的欄位在 `core/README.md`；本頁記為什麼這樣分，以及改動時的坑。
 
@@ -47,4 +26,4 @@ TIGER 的 smoke trainer（`Recall/TIGER/baseline/train_sequence.py`）仍用舊�
 
 > ⚠️ 評估器回傳的 `per_user`（每位使用者的目標排名）不可寫進指標 JSON：`Selection.record`、`evaluate_test_once`、`evaluate_groups` 先把它取出（`core/runs.py` 的 `PER_USER`），另存 `best-ranks.json`／`test/<set>/ranks.json`。新增寫指標的路徑時也要先取出，否則 2 萬多位使用者的清單會進每個 validation 檔與 `events.log`。`python -m core.compare` 只比較 `users` 完全相同且同序的 run；不同切分或 `--max-validation-examples` 不同的 run 會被拒絕，不要為了讓它通過而改成取交集。
 
-相關：[[model-family-layout]]（家族與變體的目錄規則）、[[tiger-training]]、[[sasrec]]、[[fmrec]]。
+相關：[model-family-layout](model-family-layout-spec.md)（家族與變體的目錄規則）、[tiger-training](../tech/tiger-training.md)、[sasrec](../tech/sasrec.md)、[fmrec](../tech/fmrec.md)。

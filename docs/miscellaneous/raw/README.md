@@ -15,7 +15,7 @@ File name: `YYYY-MM-DD_title.md`
 
 ## What does not go here
 
-- **Copies of source code** -- pages point at live paths via `sources: [code: ...]`
+- **Copies of source code** -- pages point at live paths via their 出處 line
 - **Copies of other documents**
 - `.env`, API keys, passwords, certificates
 

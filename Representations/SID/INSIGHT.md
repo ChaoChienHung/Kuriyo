@@ -1,6 +1,6 @@
 # SID — Research Notes
 
-與模型無關的商品 SID 產生（`Representations/SID/`）的研究筆記。事實與假設分開，每個結果都註明資料版本、設定、指標，以及來自哪一條 Experiment-log 或哪個 run。程式運作與陷阱見 [docs 的 sid-rqvae-training](../../docs/subsystems/sid-rqvae-training.md)；SID 對 TIGER 指標的影響記在 [TIGER INSIGHT](../../Recall/TIGER/INSIGHT.md)。
+與模型無關的商品 SID 產生（`Representations/SID/`）的研究筆記。事實與假設分開，每個結果都註明資料版本、設定、指標，以及來自哪一條 Experiment-log 或哪個 run。程式運作與陷阱見 [docs 的 sid-rqvae-training](../../docs/tech/sid-rqvae-training.md)；SID 對 TIGER 指標的影響記在 [TIGER INSIGHT](../../Recall/TIGER/INSIGHT.md)。
 
 *建立：2026-11-18（由根 INSIGHT 分出）；最後更新：2026-11-19。Experiment log：[Experiment-log.md](Experiment-log.md)。*
 

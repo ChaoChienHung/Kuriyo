@@ -1,20 +1,6 @@
----
-title: SID 的 RQ-VAE 訓練與已知失效模式
-type: subsystem
-created: 2026-11-18
-updated: 2026-11-19
-sources:
-  - code: Representations/SID/rqvae.py
-  - code: Representations/SID/scripts/generate_sids.py
-  - code: Representations/SID/scripts/diagnose_rqvae.py
-  - code: Representations/SID/INSIGHT.md
-  - code: Representations/SID/Experiment-log.md
-  - code: scripts/run.sbatch
-  - code: tests/test_sid_components.py
-verified_at: a71575e
----
-
 # SID 的 RQ-VAE 訓練與已知失效模式
+
+出處：`Representations/SID/rqvae.py`、`Representations/SID/scripts/generate_sids.py`、`Representations/SID/scripts/diagnose_rqvae.py`、`Representations/SID/INSIGHT.md`、`Representations/SID/Experiment-log.md`、`scripts/run.sbatch`、`tests/test_sid_components.py`
 
 `Representations/SID/scripts/generate_sids.py` 先用 Sentence-T5 把商品文字編碼成 768 維向量，並做 L2 normalize（`Representations/SID/scripts/generate_sids.py:61`）。接著訓練 `Representations/SID/rqvae.py` 的三層 RQ-VAE（每層 256 碼、latent 32 維），把每件商品量化成三個碼，再依 ASIN 排序附加第四個碰撞 token。
 
@@ -42,4 +28,4 @@ verified_at: a71575e
 
 > ⚠️ SID 訓練目前沒有中途 checkpoint，20,000 epochs 中斷就得重跑。改動訓練設定前，先用 `diagnose_rqvae` 跑 60 epochs 左右確認不塌縮，再提交長時間的 SoC job。
 
-相關：[[model-family-layout]]（SID 由獨立元件產生，不屬於任何 TIGER 變體）。
+相關：[model-family-layout](../specs/model-family-layout-spec.md)（SID 由獨立元件產生，不屬於任何 TIGER 變體）。
