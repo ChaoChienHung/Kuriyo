@@ -51,7 +51,7 @@ On a Slurm cluster the same pipeline is `MODEL=fmrec RUN_NAME=fmrec-repro STAGE=
 
 Experiment design, seed counts, and significance tests are fixed in [實驗設計與統計檢定](#實驗設計與統計檢定) below (Chinese). The rest of this README and the research notes are in Traditional Chinese.
 
-Code is released under the [MIT License](LICENSE). The Amazon Reviews data are not redistributed; download them from the [McAuley Lab page](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html) under its terms.
+Project code is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). Earlier versions were released under the [MIT License](LICENSE-MIT-PREVIOUS), and previously granted rights remain in effect. The Amazon Reviews data are not redistributed; download them from the [McAuley Lab page](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html) under its terms.
 
 ---
 
