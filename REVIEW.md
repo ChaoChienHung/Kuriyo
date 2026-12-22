@@ -4,6 +4,11 @@
 
 ## Awaiting review
 
+- [ ] `Pipeline/` 執行程式、`app/` 與 SASRec `node.py`
+  - **Delivered:** `pipelines/` 改名 `Pipeline/`，加入 `python -m Pipeline.run`；新增 `app/`（執行程式與說明，尚未選定鏈路）；SASRec baseline 加 `node.py`，其他程式未動。既有資料夾都沒有搬動。
+  - **Evidence:** 本機以 CE 設定訓練 4 epochs，5,000 位 validation 使用者經鏈路的名次與 SASRec 自己的評估完全相同（78 個命中，指標逐位相同）；`Pipeline/tests/test_run.py` 涵蓋只跑一次 test、設定不同時拒絕、可用 `core.compare`。
+  - **Review focus:** 節點輸出格式 `[{"id", "score"}]` 與預設 50 件是否就是候選契約（見 TODO）；正式候選 `sasrec` 需要 SoC 上的權重，尚未執行。
+
 - [ ] FMRec 5 個 seed 的 held-out test
   - **Delivered:** FMRec Experiment-log 2026-11-21 的 test 條目（seed 42–46，jobs 1175902、1176436–37、1177268）：Recall@10 0.0806 ± 0.0018、NDCG@10 0.0473 ± 0.0021，與論文並列；README 結果表、`Recall/INSIGHT.md`、FMRec INSIGHT 更新；TODO 移除此項。
   - **Evidence:** 平均、sd、95% CI 來自 `python -m core.compare --split test`（四個指標），每個 seed 的數字對照 `test/amazon2014-beauty/metrics.json`；從排名重算的指標與紀錄一致（沒有警告）。

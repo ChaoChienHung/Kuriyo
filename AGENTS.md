@@ -16,6 +16,7 @@ Run the smallest relevant check first; use unified entry points and validate sta
 python3 -m unittest                                                     # Discover & run unit/contract tests
 python3 -m scripts.ensure_amazon_reviews_2014 --category <cat|all>      # Idempotent 2014 ASIN split prep/check
 python3 -m Recall.TIGER.baseline.train                                  # Baseline paper-configured TIGER entry point
+python3 -m Pipeline.run Recommend <candidate> --category Beauty          # Evaluate a whole pipeline (Pipeline/README.md)
 ```
 
 For Slurm pipelines, use stage-selectable `run.sbatch` (`STAGE=prepare|sid|materialize|train|test|all`); read `skills/nus-soc-slurm/SKILL.md` before operating NUS SoC jobs.
@@ -53,6 +54,7 @@ Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones 
 
 - **Frozen variants & variant isolation**: Variants never cross-import from sibling variants; once logged in `Experiment-log.md`, identical CLI args must yield identical losses/metrics across commits.
 - **Split & SID provenance**: Keep Amazon years, categories (`Beauty`, `Sports_and_Outdoors`, `Toys_and_Games`), SID recipes, and splits strictly separated (`validation/` for selection, `test/` for held-out evaluation); never silently overwrite partial artifacts.
+- **App and pipelines**: `app/` never imports research code and holds one pipeline per feature; candidates stay in `Pipeline/<feature>/<candidate>/`. Change one node per comparison. The owner decides what enters `app/`; copy it and leave the variant in place.
 - **Run directory & Git allow-list**: Use `core/runs.py` + `core/run_logging.py` with session IDs (never rely solely on Slurm stdout); Git tracks only `settings.json`, `events.log`, `validation/`, and `test/` for logged runs.
 - **Single instruction source**: root `AGENTS.md` is the sole agent instruction SSOT across all tools; task-to-document routes live only in `docs/README.md`.
 

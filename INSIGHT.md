@@ -20,7 +20,7 @@ Kuriyo 研究筆記的總覽。事實與假設分開，每個結果都註明資�
 | [Recall/SASRec/INSIGHT.md](Recall/SASRec/INSIGHT.md) | SASRec 家族 | 資料與評估的檢查基準；SoC run validation Recall@10 0.1023 |
 | [Ranking/INSIGHT.md](Ranking/INSIGHT.md) | 排序階段 | 尚無候選集、標籤或模型 |
 
-新增一層時，在該目錄建立 `INSIGHT.md` 並加進上表；`pipelines/` 等目前沒有內容的層級，等有發現時再建立。各層的 Experiment-log 由該層 INSIGHT 開頭連結。
+新增一層時，在該目錄建立 `INSIGHT.md` 並加進上表；`Pipeline/Recommend/` 等目前沒有內容的層級，等有發現時再建立。各層的 Experiment-log 由該層 INSIGHT 開頭連結。
 
 ## Insights
 
@@ -39,7 +39,7 @@ Kuriyo 研究筆記的總覽。事實與假設分開，每個結果都註明資�
 
 - 本 repository 主要用來存放推薦模型，以及相關的資料處理、訓練、評估與實驗紀錄。參見 [README.md](README.md)。
 - Amazon Reviews 依年份先分 `2014/`、`2023/`；各年份有來源 `raw/`、共用商品目錄 `catalog/`，以及 `train/`、`validation/`、`test/`。共用商品 SID 目錄位於年份層的 `artifacts/sids/<method>/<category>/<version>/`；各 split 下以 `raw/` 保存 ASIN 樣本，以 `sids/<method>/<category>/<version>/` 保存轉換後的 SID 樣本。預留方法名稱為 `sentence-t5_rqvae`、`sentence-t5_kmeans`、`sentence-t5_lsh`；2023 尚未切分或建立 SID。2014 `Beauty` 的 ASIN 切分結果已在本地產生，資料檔由 Git 忽略。
-- `core/`、`utils/`、`scripts/`、`Representations/`、`Recall/`、`Ranking/` 和 `pipelines/` 已建立。2014 與 2023 下載腳本分別位於 `scripts/download_amazon_reviews_2014.py` 和 `scripts/download_amazon_reviews_2023.py`。
+- `core/`、`utils/`、`scripts/`、`Representations/`、`Recall/`、`Ranking/`、`Pipeline/` 和 `app/` 已建立。2014 與 2023 下載腳本分別位於 `scripts/download_amazon_reviews_2014.py` 和 `scripts/download_amazon_reviews_2023.py`。
 
 ### Data
 

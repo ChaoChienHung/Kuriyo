@@ -29,6 +29,7 @@ Kuriyo 是推薦模型研究 repo（Recall、Ranking、SID 表示與端到端流
 | 實驗紀錄與變體：`Experiment-log.md`、`INSIGHT.md`、統計規則、凍結變體 | 各模型家族 | [rules/experiment-and-variant-rules.md](rules/experiment-and-variant-rules.md) |
 | 模型家族或變體目錄、runs 位置、`scripts/run.sbatch` 的 run 路徑 | `Recall/<family>/<variant>/` | [specs/model-family-layout-spec.md](specs/model-family-layout-spec.md) |
 | run 目錄版面、共用訓練零件（`core/runs.py`、`Recall/core/`）與舊 run 搬移 | `core/`、`Recall/core/` | [specs/run-directory-spec.md](specs/run-directory-spec.md) |
+| 完整鏈路與應用端：`node.py`、`pipeline.json`、`python -m Pipeline.run` | `Pipeline/`、`app/` | [Pipeline/README.md](../Pipeline/README.md)、[app/README.md](../app/README.md) |
 | SID：RQ-VAE、optimizer、碼本初始化或診斷工具 | `Representations/SID/` | [tech/sid-rqvae-training.md](tech/sid-rqvae-training.md) |
 | FMRec：模型、訓練、評估或預設值 | `Recall/FMRec/` | [tech/fmrec.md](tech/fmrec.md) |
 | SASRec：模型、訓練資料、評估或預設值 | `Recall/SASRec/` | [tech/sasrec.md](tech/sasrec.md) |

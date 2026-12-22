@@ -30,6 +30,10 @@
 | 評估 | 1 個正例 + 100 個隨機負例 | 全 catalog 排名 | 與 TIGER、FMRec 和 TIGER 論文的協定一致 |
 | 長序列 | 只取最後 50 件 | 切成多個視窗，每個目標都訓練到 | 與 TIGER 的前綴展開使用相同目標 |
 
+## 在鏈路中使用
+
+`node.py` 讓 [`Pipeline/`](../../../Pipeline/README.md) 呼叫訓練好的 run，不影響訓練與評估。同一個 `best.pt` 經鏈路評估時，名次與本變體自己的評估相同（`Pipeline/tests/test_run.py`）。
+
 ## 資料與指標
 
 讀取 `data/amazon_reviews/2014/<train|validation|test>/raw/Beauty/examples.jsonl` 與 `catalog/Beauty/items.jsonl`（產生方式見根目錄 README）。商品 index 依 catalog 檔案順序，1..12,101。`--max-history` 不可超過切分 manifest 記錄的歷史上限。validation 的歷史不含 validation 目標；test 的歷史包含 validation 商品。

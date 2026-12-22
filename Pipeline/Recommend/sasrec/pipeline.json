@@ -1,0 +1,6 @@
+{
+  "nodes": {
+    "recall": { "use": "Recall/SASRec/baseline", "run": "sasrec-paperce-beauty-v1", "depth": 50 }
+  },
+  "output": "recall"
+}

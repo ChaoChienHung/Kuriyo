@@ -65,7 +65,7 @@
   - **Decision needed:** 下一項商品召回之外，是否也做評分預測或排序；目標使用情境與主要指標。
   - **Acceptance:** 根 INSIGHT 的 Discussion 寫下決定，Problems to solve 1 關閉。
 - [ ] 跨 Recall 模型的候選輸出契約
-  - **Decision needed:** 候選集的格式、數量與載入方式，供 Ranking 與 pipelines 共用。
+  - **Decision needed:** 候選集的格式、數量與載入方式，供 Ranking 與 `Pipeline/` 共用。SASRec 的 `node.py` 暫用 `[{"id", "score"}]`、預設 50 件。
   - **Acceptance:** `Recall/README.md` 記錄格式；至少一個 Recall 模型能輸出它。
 - [ ] 評估協定的延伸
   - **Decision needed:** 是否加入固定 catalog 之外的 cold-start 協定、同日時間戳的敏感度分析、全域時間切分（根 INSIGHT H2）。

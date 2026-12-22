@@ -45,7 +45,9 @@ On a Slurm cluster the same pipeline is `MODEL=fmrec RUN_NAME=fmrec-repro STAGE=
 - `Representations/SID/`: semantic ID generation (Sentence-T5 + RQ-VAE) for generative retrieval.
 - `core/`: run-directory lifecycle, provenance, and the statistics used to compare runs (`python -m core.compare`).
 - `scripts/`: data download and preparation; `scripts/run.sbatch` runs any stage on Slurm.
-- `Ranking/`, `pipelines/`: reserved. The project currently focuses on Recall.
+- `Pipeline/`: runs whole pipelines built from the variants above (`python -m Pipeline.run`); [how it works](Pipeline/README.md).
+- `app/`: what people use, one selected pipeline per feature; none selected yet. See [app/README.md](app/README.md).
+- `Ranking/`: reserved. The project currently focuses on Recall.
 - `docs/`: contracts, specs, and implementation notes with known pitfalls; enter through [docs/README.md](docs/README.md).
 - `skills/`: portable task procedures (NUS SoC Slurm).
 
@@ -161,7 +163,8 @@ python3 scripts/download_amazon_reviews_2023.py --category All_Beauty
 - [`Recall/FMRec/`](Recall/FMRec/README.md)：FMRec（flow matching）模型家族；[`baseline/`](Recall/FMRec/baseline/README.md) 讀 ASIN 切分、不需 SID，入口 `python -m Recall.FMRec.baseline.train`，尚未完整訓練
 - [`Recall/SASRec/`](Recall/SASRec/README.md)：SASRec 模型家族，作為檢查資料與評估的成熟基準；[`baseline/`](Recall/SASRec/baseline/README.md) 讀 ASIN 切分，入口 `python -m Recall.SASRec.baseline.train`
 - [`Ranking/`](Ranking/README.md)：候選商品排序模型及資料需求說明
-- [`pipelines/`](pipelines/README.md)：預留跨鏈路與端到端推薦流程
+- [`Pipeline/`](Pipeline/README.md)：把各階段的變體接成完整鏈路並評估，入口 `python -m Pipeline.run`
+- [`app/`](app/README.md)：可以直接使用的部分，每個功能一條選定的鏈路；目前尚未選定
 - [`skills/`](skills/README.md)：repo 內可版本化的操作技能，目前包含 NUS SoC Slurm
 - [`docs/`](docs/README.md)：契約、結構規格與各模型家族的實作與陷阱，從 `docs/README.md` 進入
 

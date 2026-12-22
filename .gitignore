@@ -15,6 +15,13 @@ Recall/**/runs/*/*
 !Recall/**/runs/*/events.log
 !Recall/**/runs/*/validation/
 !Recall/**/runs/*/test/
+Pipeline/**/runs/*/*
+!Pipeline/**/runs/*/settings.json
+!Pipeline/**/runs/*/events.log
+!Pipeline/**/runs/*/validation/
+!Pipeline/**/runs/*/test/
+app/**/models/*/*/*/*/*
+!app/**/models/*/*/*/*/release.json
 Representations/SID/runs/
 data/amazon_reviews/*/raw/*
 !data/amazon_reviews/*/raw/.gitkeep

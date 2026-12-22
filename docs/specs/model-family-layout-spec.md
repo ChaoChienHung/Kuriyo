@@ -12,6 +12,7 @@ Kuriyo 以「模型家族」組織同一類模型的不同實作，**每個變�
   - `SIDTokenizer`（`Recall/TIGER/baseline/sequence.py:10`）與 constrained beam search（`Recall/TIGER/baseline/sequence.py:67`）。
   - smoke trainer `Recall/TIGER/baseline/train_sequence.py`，其 runs 也寫到 baseline 自己的目錄（`Recall/TIGER/baseline/train_sequence.py:24`）。根目錄的相容 wrapper `scripts/train_tiger_sequence.py` 轉交給它。
   - 依賴 `Recall/TIGER/baseline/requirements.txt`，以 `-r ../../../requirements.txt` 引入根目錄共用依賴；`scripts/run.sbatch` 安裝的就是這份。
+- **`node.py`（選用）**讓 `Pipeline/` 能呼叫這個變體；它只引用同資料夾的程式，所以採用時可以整個複製到 `app/`。目前只有 SASRec baseline 有。
 - **變體之間不互相 import**，只可 import `Recall/core/`、`core/`、`Representations/` 等跨模型共用元件。這樣修改 baseline 不會悄悄改變其他變體的結果；代價是新變體通常要從複製 `baseline/` 開始。
 - `.gitignore` 對 `Recall/**/runs/*/` 用白名單：只追蹤 `settings.json`、`events.log`、`validation/`、`test/`，checkpoint、`train/` 與快取都忽略。
 - **變體有 run 記進 Experiment-log 後結果凍結**（`AGENTS.md`、[experiment-and-variant-rules](../rules/experiment-and-variant-rules.md)）：同樣設定之後要得到同樣結果；改預設值、換演算法或修正改變結果的 bug 要開新變體。凍結前的例外列在 SASRec 與 TIGER baseline 的 README。
