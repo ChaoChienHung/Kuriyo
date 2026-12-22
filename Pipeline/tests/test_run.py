@@ -15,7 +15,7 @@ if TORCH:
     from Pipeline.run import evaluate, open_candidate
     from Recall.SASRec.baseline.tests.test_train import write_split
     from Recall.core.data import AsinSplit
-    from app.core.pipeline import Runner, plan
+    from app.core.runner import Runner, plan
 
 
 @unittest.skipUnless(TORCH, "requires torch")

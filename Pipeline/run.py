@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
 
-from app.core.pipeline import PipelineError, Runner, feature, plan
+from app.core.runner import PipelineError, Runner, feature, plan
 from core.experiment import write_json
 from core.runs import PER_USER, RunError, RunLayout, check_settings, run_section, write_ranks
 from Recall.core.data import AsinSplit

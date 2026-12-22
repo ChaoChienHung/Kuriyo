@@ -10,8 +10,9 @@ python3 app/cli.py <功能> <request.json>     # 用 - 從 stdin 讀取
 | --- | --- |
 | [`Recommend`](Recommend/README.md) | 依使用者的歷史推薦下一件商品（尚未選定鏈路） |
 
-- `<功能>/pipeline/`：這個功能使用的鏈路，每個功能只有一條。`pipeline.json` 描述鏈路，`nodes/` 放採用的節點，`models/` 放權重（不進 Git）。
-- `core/`：各功能共用的執行程式。第二個功能需要同一個節點或模型時，移到 `core/nodes/` 或 `core/models/`。
+- `<功能>/`：`pipeline.json` 是這個功能使用的鏈路，每個功能只有一條；`nodes/` 放採用的節點。
+- `models/<階段>/<家族>/<變體>/<run>/`：採用的權重，各功能共用，不進 Git；`release.json` 記錄來源。
+- `core/`：各功能共用的程式；`runner.py` 負責執行 `pipeline.json`。第二個功能需要同一個節點時，移到 `core/nodes/`。
 - 採用時用複製的，原本的變體留在原處。`app/` 不引用外面的研究程式，功能之間也不互相引用。
 
 > ⚠️ 引用時一律寫 `from app.core...`。根目錄另有研究用的 `core/`，兩者不同。
