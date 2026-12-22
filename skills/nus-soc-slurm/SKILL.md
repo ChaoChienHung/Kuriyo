@@ -5,7 +5,7 @@ description: Prepare, review, submit, monitor, and troubleshoot NUS School of Co
 
 # NUS SoC Slurm for Kuriyo
 
-Use this skill for cluster work; read the repository `AGENTS.md`, the relevant component README, and `scripts/run.sbatch` before acting. Partition names, GPU types, node health, and limits below are **observations with dates**, not current SoC policy: re-check them on the live cluster before relying on them.
+Use this skill for cluster work; read the repository `AGENTS.md`, the relevant component README, and `experiments/scripts/run.sbatch` before acting. Partition names, GPU types, node health, and limits below are **observations with dates**, not current SoC policy: re-check them on the live cluster before relying on them.
 
 ## Access and live checks
 
@@ -25,9 +25,9 @@ Kuriyo uses Git as the only channel; the agent never reads SoC directly.
 - **Push rejected on SoC (`fetch first`) or `git pull` reports divergent branches:** inspect `git log --oneline origin/main..HEAD`, then `git pull --rebase` and `git push`. Never force-push.
 - When giving the user a command, never leave placeholders such as `<JOBID>`: bash reads `<JOBID>` as an input redirection and fails with `JOBID: No such file or directory`. Give a command that finds the value itself, for example `f=$(ls -t slurm-kuriyo-sasrec-*.out | head -1)`.
 
-## Kuriyo's batch entry point: `scripts/run.sbatch`
+## Kuriyo's batch entry point: `experiments/scripts/run.sbatch`
 
-One stage-selectable script covers every Recall family. Submit from the repository root with `sbatch --export=ALL scripts/run.sbatch` and settings as environment variables:
+One stage-selectable script covers every Recall family. Submit from the repository root with `sbatch --export=ALL experiments/scripts/run.sbatch` and settings as environment variables:
 
 | Setting | Values | Notes |
 | --- | --- | --- |

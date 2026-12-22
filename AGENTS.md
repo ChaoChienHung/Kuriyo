@@ -10,29 +10,29 @@ Root instructions and **repo-wide non-regression invariants** for **Kuriyo** (re
 
 ## Commands
 
-Run the smallest relevant check first; use unified entry points and validate stages before full runs:
+Run the smallest relevant check first; use unified entry points and validate stages before full runs. Run these from `experiments/`:
 
 ```bash
 python3 -m unittest                                                     # Discover & run unit/contract tests
 python3 -m scripts.ensure_amazon_reviews_2014 --category <cat|all>      # Idempotent 2014 ASIN split prep/check
 python3 -m Recall.TIGER.baseline.train                                  # Baseline paper-configured TIGER entry point
-python3 -m Pipeline.run Recommend <candidate> --category Beauty          # Evaluate a whole pipeline (Pipeline/README.md)
+python3 -m Pipeline.run Recommend <candidate> --category Beauty          # Evaluate a whole pipeline (experiments/Pipeline/README.md)
 ```
 
-For Slurm pipelines, use stage-selectable `run.sbatch` (`STAGE=prepare|sid|materialize|train|test|all`); read `skills/nus-soc-slurm/SKILL.md` before operating NUS SoC jobs.
+For Slurm pipelines, submit `experiments/scripts/run.sbatch` from the repository root; it is stage-selectable (`STAGE=prepare|sid|materialize|train|test|all`); read `skills/nus-soc-slurm/SKILL.md` before operating NUS SoC jobs.
 
 ## Boundaries
 
 ### Always
 
 - **Enter through the indexes first (unconditional)**: before any non-trivial task, do both steps in Documentation & Skills (`docs/README.md` routes, `skills/` triggers) and read `README.md` (Terminology, Repository Map, Documentation ownership). When resuming work, read `HANDOFF.md` and check `git status --short`. Read `README.md` `實驗設計與統計檢定` before planning, comparing, or concluding from runs; keep `HANDOFF.md` under 100k tokens. Distinguish validation metrics from held-out `test/` results and observed log output from artifact verification.
-- Give every run a unique `RUN_NAME` output directory (`core/runs.py`); keep raw datasets, checkpoints, and large generated artifacts gitignored, committing only `settings.json`, `events.log`, `validation/`, and `test/` for runs backed by an `Experiment-log.md` entry.
+- Give every run a unique `RUN_NAME` output directory (`experiments/core/runs.py`); keep raw datasets, checkpoints, and large generated artifacts gitignored, committing only `settings.json`, `events.log`, `validation/`, and `test/` for runs backed by an `Experiment-log.md` entry.
 - Update `HANDOFF.md` whenever run evidence, blockers, or next steps change (without copying `HANDOFF.md` stopping points into `TODO.md`).
 
 ### Ask first
 
 - Installing dependencies, publishing data, deleting non-smoke run artifacts, submitting remote Slurm jobs, or pushing to remote unless authorized.
-- Modifying shared cross-model interfaces (`core/`, `Recall/core/`, `utils/`, `Representations/`) or ambiguous contracts: propose the smallest workable change and run fixed-seed parity checks before/after.
+- Modifying shared cross-model interfaces (`experiments/core/`, `experiments/Recall/core/`, `experiments/utils/`, `experiments/Representations/`) or ambiguous contracts: propose the smallest workable change and run fixed-seed parity checks before/after.
 
 ### Never
 
@@ -54,8 +54,8 @@ Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones 
 
 - **Frozen variants & variant isolation**: Variants never cross-import from sibling variants; once logged in `Experiment-log.md`, identical CLI args must yield identical losses/metrics across commits.
 - **Split & SID provenance**: Keep Amazon years, categories (`Beauty`, `Sports_and_Outdoors`, `Toys_and_Games`), SID recipes, and splits strictly separated (`validation/` for selection, `test/` for held-out evaluation); never silently overwrite partial artifacts.
-- **App and pipelines**: `app/` never imports research code and holds one pipeline per feature; candidates stay in `Pipeline/<feature>/<candidate>/`. Change one node per comparison. The owner decides what enters `app/`; copy it and leave the variant in place.
-- **Run directory & Git allow-list**: Use `core/runs.py` + `core/run_logging.py` with session IDs (never rely solely on Slurm stdout); Git tracks only `settings.json`, `events.log`, `validation/`, and `test/` for logged runs.
+- **App and pipelines**: `app/` never imports research code and holds one pipeline per feature; candidates stay in `experiments/Pipeline/<feature>/<candidate>/`. Change one node per comparison. The owner decides what enters `app/`; copy it and leave the variant in place.
+- **Run directory & Git allow-list**: Use `experiments/core/runs.py` + `experiments/core/run_logging.py` with session IDs (never rely solely on Slurm stdout); Git tracks only `settings.json`, `events.log`, `validation/`, and `test/` for logged runs.
 - **Single instruction source**: root `AGENTS.md` is the sole agent instruction SSOT across all tools; task-to-document routes live only in `docs/README.md`.
 
 ## Engineering discipline & tracking

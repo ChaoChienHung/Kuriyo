@@ -16,7 +16,7 @@ Kuriyo 是推薦模型研究 repo（Recall、Ranking、SID 表示與端到端流
 - 變更影響行為、介面、資料、實驗設定、工作流或文件後：依 [workflows/documentation-sync-workflow.md](workflows/documentation-sync-workflow.md) 同步。
 - 規劃、比較 run 或下結論前：讀根目錄 `README.md` 的「實驗設計與統計檢定」與 [rules/experiment-and-variant-rules.md](rules/experiment-and-variant-rules.md)。
 - 改資料準備、SID 產生、`run.sbatch` 階段或操作 NUS SoC 前：讀 [rules/data-and-pipeline-rules.md](rules/data-and-pipeline-rules.md)；提交或排查 Slurm 工作時依 [skills/nus-soc-slurm](../skills/nus-soc-slurm/SKILL.md)。
-- 改共用 `core/`、`Recall/core/`、`utils/` 或任何模型變體前：讀 [rules/experiment-and-variant-rules.md](rules/experiment-and-variant-rules.md)、[specs/model-family-layout-spec.md](specs/model-family-layout-spec.md)、[specs/run-directory-spec.md](specs/run-directory-spec.md)，再讀下方對應模型家族的頁面。
+- 改共用 `experiments/core/`、`experiments/Recall/core/`、`experiments/utils/` 或任何模型變體前：讀 [rules/experiment-and-variant-rules.md](rules/experiment-and-variant-rules.md)、[specs/model-family-layout-spec.md](specs/model-family-layout-spec.md)、[specs/run-directory-spec.md](specs/run-directory-spec.md)，再讀下方對應模型家族的頁面。
 - 接手工作時：讀 [HANDOFF.md](../HANDOFF.md)；待辦在 [TODO.md](../TODO.md)，待審在 [REVIEW.md](../REVIEW.md)。
 
 ## 功能導覽
@@ -25,15 +25,15 @@ Kuriyo 是推薦模型研究 repo（Recall、Ranking、SID 表示與端到端流
 
 | 範圍 | 主要位置 | 先讀 |
 | --- | --- | --- |
-| 資料與 pipeline：Amazon 2014 切分、SID 產生、`run.sbatch` 階段、SoC Slurm | `scripts/`、`data/`、`utils/` | [rules/data-and-pipeline-rules.md](rules/data-and-pipeline-rules.md)、[skills/nus-soc-slurm](../skills/nus-soc-slurm/SKILL.md) |
+| 資料與 pipeline：Amazon 2014 切分、SID 產生、`run.sbatch` 階段、SoC Slurm | `experiments/scripts/`、`experiments/data/`、`experiments/utils/` | [rules/data-and-pipeline-rules.md](rules/data-and-pipeline-rules.md)、[skills/nus-soc-slurm](../skills/nus-soc-slurm/SKILL.md) |
 | 實驗紀錄與變體：`Experiment-log.md`、`INSIGHT.md`、統計規則、凍結變體 | 各模型家族 | [rules/experiment-and-variant-rules.md](rules/experiment-and-variant-rules.md) |
-| 模型家族或變體目錄、runs 位置、`scripts/run.sbatch` 的 run 路徑 | `Recall/<family>/<variant>/` | [specs/model-family-layout-spec.md](specs/model-family-layout-spec.md) |
-| run 目錄版面、共用訓練零件（`core/runs.py`、`Recall/core/`）與舊 run 搬移 | `core/`、`Recall/core/` | [specs/run-directory-spec.md](specs/run-directory-spec.md) |
-| 完整鏈路與應用端：`node.py`、`pipeline.json`、`python -m Pipeline.run` | `Pipeline/`、`app/` | [Pipeline/README.md](../Pipeline/README.md)、[app/README.md](../app/README.md) |
-| SID：RQ-VAE、optimizer、碼本初始化或診斷工具 | `Representations/SID/` | [tech/sid-rqvae-training.md](tech/sid-rqvae-training.md) |
-| FMRec：模型、訓練、評估或預設值 | `Recall/FMRec/` | [tech/fmrec.md](tech/fmrec.md) |
-| SASRec：模型、訓練資料、評估或預設值 | `Recall/SASRec/` | [tech/sasrec.md](tech/sasrec.md) |
-| TIGER：T5 設定、optimizer 或學習率 | `Recall/TIGER/baseline/` | [tech/tiger-training.md](tech/tiger-training.md)、[TIGER baseline 使用指南](../Recall/TIGER/baseline/README.md) |
+| 模型家族或變體目錄、runs 位置、`experiments/scripts/run.sbatch` 的 run 路徑 | `experiments/Recall/<family>/<variant>/` | [specs/model-family-layout-spec.md](specs/model-family-layout-spec.md) |
+| run 目錄版面、共用訓練零件（`experiments/core/runs.py`、`experiments/Recall/core/`）與舊 run 搬移 | `experiments/core/`、`experiments/Recall/core/` | [specs/run-directory-spec.md](specs/run-directory-spec.md) |
+| 完整鏈路與應用端：`node.py`、`pipeline.json`、`python -m Pipeline.run` | `experiments/Pipeline/`、`app/` | [experiments/Pipeline/README.md](../experiments/Pipeline/README.md)、[app/README.md](../app/README.md) |
+| SID：RQ-VAE、optimizer、碼本初始化或診斷工具 | `experiments/Representations/SID/` | [tech/sid-rqvae-training.md](tech/sid-rqvae-training.md) |
+| FMRec：模型、訓練、評估或預設值 | `experiments/Recall/FMRec/` | [tech/fmrec.md](tech/fmrec.md) |
+| SASRec：模型、訓練資料、評估或預設值 | `experiments/Recall/SASRec/` | [tech/sasrec.md](tech/sasrec.md) |
+| TIGER：T5 設定、optimizer 或學習率 | `experiments/Recall/TIGER/baseline/` | [tech/tiger-training.md](tech/tiger-training.md)、[TIGER baseline 使用指南](../experiments/Recall/TIGER/baseline/README.md) |
 
 ## 分類與放置規則
 

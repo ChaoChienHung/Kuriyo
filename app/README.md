@@ -1,6 +1,6 @@
 # Kuriyo app
 
-可以直接使用的部分。研究用的程式留在 repo 根目錄的 `Recall/`、`Ranking/` 和 `Pipeline/`。
+可以直接使用的部分。研究用的程式留在 `experiments/` 下的 `Recall/`、`Ranking/` 和 `Pipeline/`。
 
 ```bash
 python3 app/cli.py <功能> <request.json>     # 用 - 從 stdin 讀取
@@ -15,4 +15,4 @@ python3 app/cli.py <功能> <request.json>     # 用 - 從 stdin 讀取
 - `core/`：各功能共用的程式；`runner.py` 負責執行 `pipeline.json`。第二個功能需要同一個節點時，移到 `core/nodes/`。
 - 採用時用複製的，原本的變體留在原處；`pipeline.json` 的 `use` 和 `run` 改成 app 裡的名稱。`app/` 不引用外面的研究程式，功能之間也不互相引用。
 
-> ⚠️ 引用時一律寫 `from app.core...`。根目錄另有研究用的 `core/`，兩者不同。
+> ⚠️ 引用時一律寫 `from app.core...`。`experiments/` 下另有研究用的 `core/`，兩者不同。

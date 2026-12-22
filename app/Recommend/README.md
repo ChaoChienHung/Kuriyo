@@ -1,6 +1,6 @@
 # Recommend
 
-依使用者的歷史推薦下一件商品。還沒有選定的鏈路；第一條在 [`Pipeline/Recommend/`](../../Pipeline/Recommend/README.md) 勝出後複製到這裡。
+依使用者的歷史推薦下一件商品。還沒有選定的鏈路；第一條在 [`experiments/Pipeline/Recommend/`](../../experiments/Pipeline/Recommend/README.md) 勝出後複製到這裡。
 
 - **輸入**：`{"history": ["<ASIN>", ...]}`，由舊到新
 - **輸出**：`[{"id": "<ASIN>", "score": <分數>}]`，由高到低

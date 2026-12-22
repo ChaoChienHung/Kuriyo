@@ -4,7 +4,7 @@ Detailed contracts for dataset preparation, Semantic ID (SID) generation, Slurm 
 
 ## Dataset & SID Artifact Layout
 
-- **Amazon Reviews (`data/amazon_reviews/<year>/`)**:
+- **Amazon Reviews (`experiments/data/amazon_reviews/<year>/`)**:
   - Ignored downloads in `raw/<category>/`, shared item catalog in `catalog/<category>/`, and prepared splits in `<train|validation|test>/raw/<category>/`.
   - Versioned, model-independent item SID catalogs live in `artifacts/sids/<method>/<category>/<version>/`; converted split examples live in `<split>/sids/<method>/<category>/<version>/`.
   - Reserved SID method names: `sentence-t5_rqvae`, `sentence-t5_kmeans`, `sentence-t5_lsh`.
@@ -12,12 +12,12 @@ Detailed contracts for dataset preparation, Semantic ID (SID) generation, Slurm 
 - **2014 Splits (`Beauty`, `Sports_and_Outdoors`, `Toys_and_Games`)**:
   - Produced via `python3 -m scripts.prepare_amazon_reviews_2014 --category <category>`; checked/created idempotently via `python3 -m scripts.ensure_amazon_reviews_2014 --category <category|all>` (`scripts.prepare_amazon_reviews_2014_beauty` remains as the Beauty compatibility entry point).
   - Keep categories separate in splits, SIDs, runs, and reported results. Preserve per-user chronological leave-one-out splitting, source-row tie breaking, and the explicit 20-item history cap.
-  - `Representations/SID/` owns model-independent SID generation (`Representations/SID/scripts/generate_sids.py`); `scripts/materialize_amazon_sids.py` converts all three splits after full item-catalog encoding.
+  - `experiments/Representations/SID/` owns model-independent SID generation (`experiments/Representations/SID/scripts/generate_sids.py`); `experiments/scripts/materialize_amazon_sids.py` converts all three splits after full item-catalog encoding.
   - Keep smoke-test results strictly distinct from full datasets and paper reproduction. Keep each component `README.md` accurate regarding runnable commands and planned work.
 
 ## Staged Batch Pipelines (`run.sbatch`)
 
-- Prefer a single stage-selectable `run.sbatch` entry point per training pipeline (following `scripts/run.sbatch`; `CATEGORY` selects category). Keep orchestration in the batch script and core logic in reusable Python entry points.
+- Prefer a single stage-selectable `run.sbatch` entry point per training pipeline (following `experiments/scripts/run.sbatch`; `CATEGORY` selects category). Keep orchestration in the batch script and core logic in reusable Python entry points.
 - Support individual stages plus an `all` path executing in dependency order: for TIGER, `STAGE=prepare|sid|materialize|train|test|all` (`all` executes `prepare -> sid -> materialize -> train`, keeping final held-out `test` explicitly separate).
 - Validate stage names and required input artifacts before expensive compute; fail fast and document automatic prerequisites (e.g., `STAGE=sid` preparing/verifying Beauty inputs first).
 - Reuse completed artifacts only after verifying required files and manifests. Treat partial outputs as incomplete—never silently overwrite or delete them. Resume only stages with checkpoint support (`TIGER` training resumes from `latest.pt`; `SID/RQ-VAE` generation cannot resume mid-training).

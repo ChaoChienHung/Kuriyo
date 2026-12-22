@@ -10,36 +10,36 @@ __pycache__/
 *.safetensors
 # Run directories: track the small records (settings, events, validation, test) so
 # results reach Git; checkpoints, per-step train logs and caches stay out.
-Recall/**/runs/*/*
-!Recall/**/runs/*/settings.json
-!Recall/**/runs/*/events.log
-!Recall/**/runs/*/validation/
-!Recall/**/runs/*/test/
-Pipeline/**/runs/*/*
-!Pipeline/**/runs/*/settings.json
-!Pipeline/**/runs/*/events.log
-!Pipeline/**/runs/*/validation/
-!Pipeline/**/runs/*/test/
+experiments/Recall/**/runs/*/*
+!experiments/Recall/**/runs/*/settings.json
+!experiments/Recall/**/runs/*/events.log
+!experiments/Recall/**/runs/*/validation/
+!experiments/Recall/**/runs/*/test/
+experiments/Pipeline/**/runs/*/*
+!experiments/Pipeline/**/runs/*/settings.json
+!experiments/Pipeline/**/runs/*/events.log
+!experiments/Pipeline/**/runs/*/validation/
+!experiments/Pipeline/**/runs/*/test/
 app/models/*/*
 !app/models/*/release.json
-Representations/SID/runs/
-data/amazon_reviews/*/raw/*
-!data/amazon_reviews/*/raw/.gitkeep
-data/amazon_reviews/*/catalog/*
-!data/amazon_reviews/*/catalog/.gitkeep
-data/amazon_reviews/*/*/raw/*
-!data/amazon_reviews/*/*/raw/.gitkeep
-data/amazon_reviews/*/*/sids/*/*
-!data/amazon_reviews/*/*/sids/*/.gitkeep
-data/amazon_reviews/*/artifacts/sids/*
-!data/amazon_reviews/*/artifacts/sids/.gitkeep
+experiments/Representations/SID/runs/
+experiments/data/amazon_reviews/*/raw/*
+!experiments/data/amazon_reviews/*/raw/.gitkeep
+experiments/data/amazon_reviews/*/catalog/*
+!experiments/data/amazon_reviews/*/catalog/.gitkeep
+experiments/data/amazon_reviews/*/*/raw/*
+!experiments/data/amazon_reviews/*/*/raw/.gitkeep
+experiments/data/amazon_reviews/*/*/sids/*/*
+!experiments/data/amazon_reviews/*/*/sids/*/.gitkeep
+experiments/data/amazon_reviews/*/artifacts/sids/*
+!experiments/data/amazon_reviews/*/artifacts/sids/.gitkeep
 
 # Legacy Amazon Reviews layouts
-data/amazon_reviews/raw/
-data/amazon_reviews/train/
-data/amazon_reviews/eval/
-data/amazon_reviews/validation/
-data/amazon_reviews/test/
+experiments/data/amazon_reviews/raw/
+experiments/data/amazon_reviews/train/
+experiments/data/amazon_reviews/eval/
+experiments/data/amazon_reviews/validation/
+experiments/data/amazon_reviews/test/
 *.swp
 
 # Auto-converted agent skill copies; rules live in AGENTS.md files.
