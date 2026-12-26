@@ -50,6 +50,7 @@ Kuriyo 是推薦模型研究 repo（Recall、Ranking、SID 表示與端到端流
 | `tech/` | 目前用什麼技術、怎麼實作，以及已知的坑 | 描述現況 | [tiger-training.md](tech/tiger-training.md) |
 | `agents/` | 可攜的 agent 守則、評估、流程與來源 | 依檔案 | （尚無） |
 | `miscellaneous/` | 暫時放不進其他類的參考資料與歷史紀錄 | 不約束 | [docs-work-log.md](miscellaneous/docs-work-log.md)、[raw/](miscellaneous/raw/README.md) |
+| `local/` | 只留在這台電腦的私人筆記與草稿 | 不約束；不進 Git，正式文件不連到這裡 | — |
 
 放置：
 
